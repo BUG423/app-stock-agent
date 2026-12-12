@@ -1,7 +1,7 @@
 # 📈 app-stock-agent
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-red.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
@@ -58,7 +58,7 @@ flowchart LR
 
 ### 1. 环境准备
 ```bash
-cp .env.example .env
+[ -f .env ] || cp .env.example .env
 # 编辑 .env 配置必要的环境变量（API Key、邮件服务等）
 ```
 
@@ -66,14 +66,37 @@ cp .env.example .env
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-./run_dev.sh
+python3 -m pip install -e ".[dev]"
+./run_dev.sh init-db
+./run_dev.sh web
+```
+
+安装命令与 [Makefile](Makefile) 一致，开发依赖见 [pyproject.toml](pyproject.toml)。[启动脚本](run_dev.sh) 默认运行 Web 服务，定时调度需单独运行 `./run_dev.sh scheduler`。
+
+如需开发前端，将 `.env` 中的 `WEB_PORT` 设为 `3003` 后启动后端，使其与 [Vite 代理](frontend/vite.config.js) 一致。在另一个终端从仓库根目录执行以下命令。
+
+```bash
+npm ci --prefix frontend
+npm run dev --prefix frontend
 ```
 
 ### 3. Docker 部署
 ```bash
 docker compose up -d
 ```
+
+---
+
+## 🧪 测试与文档
+
+在已激活的 Python 虚拟环境中运行后端测试与代码检查。
+
+```bash
+python3 -m pytest tests/ -q
+ruff check stockagent/
+```
+
+[数据采集](docs/data_collection.md) · [内容过滤](docs/content_filter.md) · [盘中信号](docs/intraday_signals.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # StockAgent 项目指南（面向 AI / 开发者）
 
-> **完整项目说明见 [README.md](./README.md)**（架构、技术栈、部署、定时任务、关键文件、DB表、运维CLID、配置、踩坑点、代码风格）。
+> **项目架构、技术栈与本地启动步骤见 [README.md](./README.md)**。
 > 本文件只补充 AI 协作 / 维护时的要点与约定。
 > 最后更新：2026-07-17
 
@@ -17,8 +17,8 @@
 
 ## 3. 部署与协作约定
 
-- 服务器 `ssh root` → `/root/workspace/stockagent`，SQLite，pm2 跑 `sa-scheduler` / `sa-web(:3003)`。详见 README §4。
-- **GitHub `git@github.com:BUG423/stock-agent.git`，唯一分支 `master`**（2026-07 已把所有分支合并进 master 并删除其余）。改代码走 git：改 → commit → push → 另一处 pull → 重启对应进程。本仓库私有。
+- 服务器 `ssh root` → `/root/workspace/stockagent`，SQLite，pm2 跑 `sa-scheduler` / `sa-web(:3003)`。本地启动方式见 [README 快速上手](README.md#-快速上手)。
+- **GitHub `git@github.com:BUG423/app-stock-agent.git`，默认分支 `main`**。这是公开仓库，请勿提交凭据或本地配置。改代码走 git：改 → commit → push → 另一处 pull → 重启对应进程。
 - 服务器改代码时可用 scp 传单文件后在服务器 `git add/commit/push`；重启前务必先 `python3 -c 'from stockagent.scheduler.scheduler import create_scheduler'` 验证导入，避免整个调度器崩。
 - 提交前 `ruff format stockagent/ && ruff check stockagent/`（全绿）+ `python3 -m pytest tests/ -q`。
 
